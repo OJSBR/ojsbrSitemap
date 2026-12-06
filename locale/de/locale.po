@@ -15,3 +15,9 @@ msgstr "Verbessert die Sitemap der Zeitschrift für Suchmaschinen. Entfernt die 
 
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "Sitemaps der Zeitschriften erzeugen"
+
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "Seiten außerhalb der Sitemap"
+
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "Eine Seite pro Zeile, angegeben durch den Teil ihrer Adresse nach der Adresse der Zeitschrift und der Sprache, zum Beispiel cert oder about/contact. Die Seiten bleiben für Leser zugänglich; sie werden Suchmaschinen nur nicht mehr gemeldet."

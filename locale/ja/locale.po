@@ -18,3 +18,11 @@ msgstr "検索エンジン向けに雑誌のサイトマップを改善します
 #, fuzzy
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "雑誌のサイトマップを生成"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "サイトマップから除外するページ"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "1行に1ページずつ、ジャーナルのアドレスと言語の後に続くアドレスの部分で指定します（例: cert、about/contact）。ページは読者に公開されたままで、検索エンジンに通知されなくなるだけです。"

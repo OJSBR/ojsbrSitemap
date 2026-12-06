@@ -18,3 +18,11 @@ msgstr "Cải thiện sơ đồ trang web của tạp chí cho các công cụ t
 #, fuzzy
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "Tạo sơ đồ trang web của các tạp chí"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "Các trang nằm ngoài sơ đồ trang web"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "Mỗi dòng một trang, theo phần địa chỉ nằm sau địa chỉ của tạp chí và ngôn ngữ, ví dụ cert hoặc about/contact. Các trang vẫn mở cho người đọc; chỉ không còn được giới thiệu cho công cụ tìm kiếm."

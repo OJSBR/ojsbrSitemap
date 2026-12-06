@@ -18,3 +18,11 @@ msgstr "Derginin site haritasını arama motorları için geliştirir. Giriş, k
 #, fuzzy
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "Dergilerin site haritalarını oluştur"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "Site haritası dışındaki sayfalar"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "Her satıra bir sayfa; adresinin derginin adresi ve dilden sonra gelen kısmıyla, örneğin cert veya about/contact. Sayfalar okuyuculara açık kalır; yalnızca arama motorlarına artık bildirilmez."

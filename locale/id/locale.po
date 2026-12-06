@@ -18,3 +18,11 @@ msgstr "Meningkatkan peta situs jurnal untuk mesin pencari. Menghapus halaman ma
 #, fuzzy
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "Membuat peta situs jurnal"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "Halaman di luar peta situs"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "Satu halaman per baris, berdasarkan bagian alamatnya setelah alamat jurnal dan bahasa, misalnya cert atau about/contact. Halaman tetap terbuka bagi pembaca; hanya tidak lagi ditunjukkan kepada mesin pencari."

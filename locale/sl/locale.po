@@ -18,3 +18,11 @@ msgstr "Izboljša zemljevid strani revije za iskalnike. Odstrani strani za prija
 #, fuzzy
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "Ustvari zemljevide strani revij"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "Strani zunaj zemljevida spletnega mesta"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "Ena stran v vrstici, z delom naslova, ki sledi naslovu revije in jeziku, na primer cert ali about/contact. Strani ostanejo odprte za bralce; le iskalnikom niso več sporočene."

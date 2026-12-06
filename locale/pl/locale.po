@@ -18,3 +18,11 @@ msgstr "Ulepsza mapę witryny czasopisma dla wyszukiwarek. Usuwa strony logowani
 #, fuzzy
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "Generowanie map witryn czasopism"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "Strony wyłączone z mapy witryny"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "Jedna strona w wierszu, podana częścią adresu po adresie czasopisma i języku, na przykład cert lub about/contact. Strony pozostają dostępne dla czytelników; po prostu nie są już wskazywane wyszukiwarkom."

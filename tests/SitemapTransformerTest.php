@@ -303,4 +303,31 @@ class SitemapTransformerTest extends PKPTestCase
         $this->assertNull(SitemapTransformer::date('2024-02-30'));
         $this->assertNull(SitemapTransformer::date('yesterday'));
     }
+
+    public function testAPageWhosePathHasASlashGetsItBack(): void
+    {
+        $doc = $this->sitemap([self::BASE, self::BASE . '/acessoaberto%2Fcc', self::BASE . '/article/view/a%2Fb']);
+        (new SitemapTransformer(alternates: ['en' => self::BASE, 'es' => 'https://example.org/journal/es'], currentBase: self::BASE))->transform($doc);
+        $xpath = $this->published($doc);
+        $this->assertSame([self::BASE, self::BASE . '/acessoaberto/cc', self::BASE . '/article/view/a/b'], $this->locs($xpath));
+        $this->assertSame('https://example.org/journal/es/acessoaberto/cc', $xpath->evaluate('string(/s:urlset/s:url[2]/xhtml:link[@hreflang="es"]/@href)'));
+        $doc = $this->sitemap(['https://elsewhere.org/a%2Fb']);
+        (new SitemapTransformer(currentBase: self::BASE))->transform($doc);
+        $this->assertSame(['https://elsewhere.org/a%2Fb'], $this->locs($this->published($doc)), 'An address outside the journal is not changed.');
+    }
+
+    public function testTheJournalTakesPagesOutOfItsSitemap(): void
+    {
+        $doc = $this->sitemap([self::BASE, self::BASE . '/cert', self::BASE . '/sub', self::BASE . '/submissions', self::BASE . '/acessoaberto%2Fcc', self::BASE . '/about/contact', 'https://elsewhere.org/cert']);
+        (new SitemapTransformer(currentBase: self::BASE, exclude: ['cert', '/sub/', 'acessoaberto/cc', 'about/contact?x=1', '', '  ']))->transform($doc);
+        $this->assertSame([self::BASE, self::BASE . '/submissions', 'https://elsewhere.org/cert'], $this->locs($this->published($doc)));
+    }
+
+    public function testThePathOfAPage(): void
+    {
+        $this->assertSame('cert', SitemapTransformer::path(' /cert/ '));
+        $this->assertSame('about/contact', SitemapTransformer::path('about/contact?x=1#y'));
+        $this->assertSame('acessoaberto/cc', SitemapTransformer::path('acessoaberto%2Fcc'));
+        $this->assertSame('', SitemapTransformer::path(''));
+    }
 }

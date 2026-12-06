@@ -18,3 +18,11 @@ msgstr "Подобрява картата на сайта на списание�
 #, fuzzy
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "Генериране на картите на сайта на списанията"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "Страници извън картата на сайта"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "По една страница на ред, чрез частта от адреса след адреса на списанието и езика, например cert или about/contact. Страниците остават достъпни за читателите; просто вече не се посочват на търсачките."

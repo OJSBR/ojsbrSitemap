@@ -15,3 +15,9 @@ msgstr "Millora el sitemap de la revista per als cercadors. Treu les pàgines d'
 
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "Generar els sitemaps de les revistes"
+
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "Pàgines fora del mapa del lloc"
+
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "Una pàgina per línia, per la part de l'adreça que segueix l'adreça de la revista i l'idioma, per exemple cert o about/contact. Les pàgines continuen obertes als lectors; només deixen d'indicar-se als cercadors."

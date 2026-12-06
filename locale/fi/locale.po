@@ -18,3 +18,11 @@ msgstr "Parantaa lehden sivukarttaa hakukoneita varten. Poistaa kirjautumis-, re
 #, fuzzy
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "Luo lehtien sivukartat"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "Sivustokartan ulkopuoliset sivut"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "Yksi sivu riviä kohden, osoitteen siitä osasta, joka seuraa lehden osoitetta ja kieltä, esimerkiksi cert tai about/contact. Sivut pysyvät lukijoiden saatavilla; niitä ei vain enää ilmoiteta hakukoneille."

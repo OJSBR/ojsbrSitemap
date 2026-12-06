@@ -18,3 +18,11 @@ msgstr "Покращує карту сайту журналу для пошук�
 #, fuzzy
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "Створення карт сайту журналів"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "Сторінки поза мапою сайту"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "Одна сторінка в рядку, частиною адреси після адреси журналу та мови, наприклад cert або about/contact. Сторінки залишаються відкритими для читачів; їх лише більше не вказують пошуковим системам."

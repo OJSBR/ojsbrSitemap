@@ -18,3 +18,11 @@ msgstr "Förbättrar tidskriftens webbplatskarta för sökmotorer. Tar bort sido
 #, fuzzy
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "Skapa tidskrifternas webbplatskartor"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "Sidor utanför webbplatskartan"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "En sida per rad, angiven med den del av adressen som följer efter tidskriftens adress och språket, till exempel cert eller about/contact. Sidorna är fortfarande öppna för läsare; de anges bara inte längre för sökmotorer."

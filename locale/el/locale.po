@@ -18,3 +18,11 @@ msgstr "Βελτιώνει τον χάρτη ιστότοπου του περι�
 #, fuzzy
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "Δημιουργία χαρτών ιστότοπου των περιοδικών"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "Σελίδες εκτός χάρτη ιστότοπου"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "Μία σελίδα ανά γραμμή, με το τμήμα της διεύθυνσης που ακολουθεί τη διεύθυνση του περιοδικού και τη γλώσσα, για παράδειγμα cert ή about/contact. Οι σελίδες παραμένουν ανοιχτές στους αναγνώστες· απλώς δεν υποδεικνύονται πλέον στις μηχανές αναζήτησης."

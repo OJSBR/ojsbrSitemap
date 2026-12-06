@@ -18,3 +18,11 @@ msgstr "Îmbunătățește harta site-ului revistei pentru motoarele de căutare
 #, fuzzy
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "Generarea hărților site-ului revistelor"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "Pagini în afara hărții site-ului"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "O pagină pe rând, prin partea adresei care urmează după adresa revistei și limbă, de exemplu cert sau about/contact. Paginile rămân deschise cititorilor; doar nu mai sunt semnalate motoarelor de căutare."

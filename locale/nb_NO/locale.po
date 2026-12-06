@@ -18,3 +18,11 @@ msgstr "Forbedrer tidsskriftets nettstedskart for søkemotorer. Fjerner sidene f
 #, fuzzy
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "Lag nettstedskartene til tidsskriftene"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "Sider utenfor nettstedskartet"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "Én side per linje, angitt med den delen av adressen som følger etter tidsskriftets adresse og språket, for eksempel cert eller about/contact. Sidene er fortsatt åpne for lesere; de vises bare ikke lenger for søkemotorer."

@@ -18,3 +18,11 @@ msgstr "Mempertingkat peta laman jurnal untuk enjin carian. Membuang halaman log
 #, fuzzy
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "Jana peta laman jurnal"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "Halaman di luar peta laman"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "Satu halaman bagi setiap baris, mengikut bahagian alamatnya selepas alamat jurnal dan bahasa, contohnya cert atau about/contact. Halaman kekal terbuka kepada pembaca; cuma tidak lagi ditunjukkan kepada enjin carian."

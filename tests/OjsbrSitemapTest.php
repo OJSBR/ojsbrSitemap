@@ -164,17 +164,42 @@ class OjsbrSitemapTest extends PKPTestCase
         $file = $cache->fresh($this->journal->journal_id, $locale);
         $this->assertNotNull($file, 'The task wrote no sitemap.');
 
-        // The file has the same entries as the sitemap the page builds. OJS does not
-        // fix the order of the articles of an issue, so it may differ between runs.
-        $generated = new DOMDocument();
-        $generated->loadXML((string) file_get_contents($file));
-        $this->assertSame($this->entries($live), $this->entries($generated->saveXML()));
+        // The index lists the parts; together they have the same entries as the sitemap
+        // OJS builds with the plugin. OJS does not fix the order of the articles of an
+        // issue, so it may differ between runs.
+        $parts = $this->partsOf((string) file_get_contents($file));
+        $this->assertContains('pages', $parts);
+        $entries = [];
+        foreach ($parts as $part) {
+            $partFile = $cache->fresh($this->journal->journal_id, $locale, $part);
+            $this->assertNotNull($partFile, "The index lists {$part}, which was not written.");
+            $doc = new DOMDocument();
+            $this->assertTrue($doc->loadXML((string) file_get_contents($partFile)), "{$part} is not well-formed XML.");
+            $this->assertTrue($doc->schemaValidate(__DIR__ . '/fixtures/sitemap-structure.xsd'), "{$part} breaks the structure of the sitemap protocol.");
+            array_push($entries, ...$this->entries($doc->saveXML()));
+        }
+        sort($entries);
+        $this->assertSame($this->entries($live), $entries);
 
-        // The page sends the file.
+        // The page sends the index, and a part.
         $this->request = $this->mockRequest($this->journal->path . '/sitemap');
         ob_start();
         (new SitemapPageHandler($plugin))->index([], $this->request);
         $this->assertSame(file_get_contents($file), ob_get_clean());
+        $_GET['part'] = 'pages';
+        try {
+            $this->request = $this->mockRequest($this->journal->path . '/sitemap');
+            ob_start();
+            (new SitemapPageHandler($plugin))->index([], $this->request);
+            $this->assertSame(file_get_contents($cache->fresh($this->journal->journal_id, $locale, 'pages')), ob_get_clean());
+        } finally {
+            unset($_GET['part']);
+        }
+
+        // The index of the site lists the parts of the journal in place of its sitemap.
+        $siteIndex = (new SitemapPageHandler($plugin))->siteIndex($this->request)->saveXML();
+        $this->assertStringNotContainsString('<loc>' . $this->url('sitemap') . '</loc>', $siteIndex);
+        $this->assertStringContainsString(htmlspecialchars($this->request->url($this->journal->path, 'sitemap', null, null, ['part' => 'pages'])), $siteIndex);
 
         // Nothing is generated again while the content is the same.
         $mtime = filemtime($file);
@@ -183,6 +208,54 @@ class OjsbrSitemapTest extends PKPTestCase
         $this->assertTrue($run());
         clearstatcache();
         $this->assertSame($mtime - 60, filemtime($file));
+    }
+
+    public function testTheSitemapIsBuiltQuicklyWithTheEntriesOfOjs(): void
+    {
+        $live = $this->entries($this->sitemap()->document->saveXML());
+        $journal = Application::getContextDAO()->getById($this->journal->journal_id);
+        $started = microtime(true);
+        $parts = (new OjsbrSitemapPlugin())->buildSitemap($this->request, $journal);
+        $seconds = microtime(true) - $started;
+        $entries = [];
+        foreach ($parts as $part => $xml) {
+            if ($part !== '') {
+                array_push($entries, ...$this->entries($xml));
+            }
+        }
+        sort($entries);
+        $this->assertSame($live, $entries);
+        $this->assertLessThan(10, $seconds, 'The sitemap took too long to build.');
+        foreach (array_keys($parts) as $part) {
+            $this->assertTrue($part === '' || \APP\plugins\generic\ojsbrSitemap\classes\SitemapCache::isPart($part), "Part {$part}.");
+        }
+    }
+
+    public function testAPageTheJournalTakesOutIsNotListed(): void
+    {
+        $plugin = new OjsbrSitemapPlugin();
+        $journal = Application::getContextDAO()->getById($this->journal->journal_id);
+        $previous = $plugin->getSetting($this->journal->journal_id, OjsbrSitemapPlugin::SETTING_EXCLUDED);
+        $plugin->updateSetting($this->journal->journal_id, OjsbrSitemapPlugin::SETTING_EXCLUDED, "about/submissions\n/about/", 'string');
+        try {
+            $xml = implode('', (new OjsbrSitemapPlugin())->buildSitemap($this->request, $journal));
+            $this->assertStringNotContainsString('<loc>' . $this->url('about', 'submissions') . '</loc>', $xml);
+            $this->assertStringNotContainsString('<loc>' . $this->url('about') . '</loc>', $xml);
+            $this->assertStringContainsString('<loc>' . $this->url('about', 'editorialMasthead') . '</loc>', $xml);
+        } finally {
+            $plugin->updateSetting($this->journal->journal_id, OjsbrSitemapPlugin::SETTING_EXCLUDED, (string) $previous, 'string');
+        }
+    }
+
+    /**
+     * The parts a sitemap index lists.
+     *
+     * @return string[]
+     */
+    protected function partsOf(string $index): array
+    {
+        preg_match_all('#<loc>[^<]*[?&](?:amp;)?part=([a-z0-9-]+)</loc>#', $index, $m);
+        return $m[1];
     }
 
     /**

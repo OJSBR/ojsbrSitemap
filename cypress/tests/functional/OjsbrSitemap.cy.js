@@ -5,7 +5,7 @@
  * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
  * Functional tests of the sitemap of a journal with the plugin on, read as a search
- * engine reads it: login, registration, search, current issue and galleys are not listed;
+ * engine reads it (the sitemap index, then its parts): login, registration, search, current issue and galleys are not listed;
  * the editorial masthead is; no address is listed twice; lastmod is a day (Y-m-d) and the
  * home page has one; and in a journal with more than one language every address links to
  * itself in each language and to x-default.
@@ -96,17 +96,31 @@ describe('OJSBR Sitemap', function() {
 	const sitemapNamespace = 'http://www.sitemaps.org/schemas/sitemap/0.9';
 	const xhtmlNamespace = 'http://www.w3.org/1999/xhtml';
 
-	// The sitemap of the journal as an anonymous visitor gets it, parsed.
-	const sitemap = () => cy.request({url: pageUrl('sitemap') + '?reload=' + Date.now(), followRedirect: true}).then((response) => {
-		expect(response.status).to.eq(200);
+	// A sitemap file as an anonymous visitor gets it, parsed.
+	const parse = (url) => cy.request({url: url, followRedirect: true}).then((response) => {
+		expect(response.status, url).to.eq(200);
 		const doc = new DOMParser().parseFromString(response.body, 'application/xml');
 		expect(doc.getElementsByTagName('parsererror'), 'well-formed XML').to.have.length(0);
-		const urls = Array.from(doc.getElementsByTagNameNS(sitemapNamespace, 'url')).map((url) => ({
-			loc: url.getElementsByTagNameNS(sitemapNamespace, 'loc')[0].textContent.trim(),
-			lastmod: url.getElementsByTagNameNS(sitemapNamespace, 'lastmod')[0]?.textContent ?? null,
-			links: Array.from(url.getElementsByTagNameNS(xhtmlNamespace, 'link')).map((link) => link.getAttribute('hreflang')),
+		return {body: response.body, doc: doc};
+	});
+
+	// The sitemap of the journal: its index, then each part it lists, in order.
+	const sitemap = () => parse(pageUrl('sitemap') + '?reload=' + Date.now()).then(({doc}) => {
+		expect(doc.documentElement.localName, 'the sitemap of the journal is a sitemap index').to.eq('sitemapindex');
+		const parts = Array.from(doc.getElementsByTagNameNS(sitemapNamespace, 'loc')).map((loc) => loc.textContent.trim());
+		expect(parts.length, 'parts').to.be.greaterThan(0);
+		expect(parts[0], 'the pages come first').to.match(/[?&]part=pages$/);
+		const result = {body: '', urls: []};
+		parts.forEach((part) => parse(part).then(({body, doc}) => {
+			expect(doc.documentElement.localName, part).to.eq('urlset');
+			result.body += body;
+			Array.from(doc.getElementsByTagNameNS(sitemapNamespace, 'url')).forEach((url) => result.urls.push({
+				loc: url.getElementsByTagNameNS(sitemapNamespace, 'loc')[0].textContent.trim(),
+				lastmod: url.getElementsByTagNameNS(sitemapNamespace, 'lastmod')[0]?.textContent ?? null,
+				links: Array.from(url.getElementsByTagNameNS(xhtmlNamespace, 'link')).map((link) => link.getAttribute('hreflang')),
+			}));
 		}));
-		return {body: response.body, urls: urls};
+		return cy.wrap(result);
 	});
 
 	// The first requests to a new server of the CI build its caches and may run its scheduled

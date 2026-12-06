@@ -18,3 +18,11 @@ msgstr "აუმჯობესებს ჟურნალის საიტ�
 #, fuzzy
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "ჟურნალების საიტის რუკების შექმნა"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "საიტის რუკის გარეთ დარჩენილი გვერდები"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "თითო გვერდი თითო ხაზზე, მისამართის იმ ნაწილით, რომელიც ჟურნალის მისამართსა და ენას მოსდევს, მაგალითად cert ან about/contact. გვერდები მკითხველებისთვის ღია რჩება; უბრალოდ საძიებო სისტემებს აღარ მიეთითება."

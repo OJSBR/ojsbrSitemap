@@ -15,3 +15,9 @@ msgstr "Improves the journal sitemap for search engines. It removes the login, r
 
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "Generate the journal sitemaps"
+
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "Pages left out of the sitemap"
+
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "One page per line, by the part of its address that follows the address of the journal and its language, for example cert or about/contact. The pages stay open to readers; search engines are only no longer pointed to them."

@@ -18,3 +18,11 @@ msgstr "Vylepšuje mapu stránek časopisu pro vyhledávače. Odstraňuje strán
 #, fuzzy
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "Vytvořit mapy stránek časopisů"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "Stránky mimo mapu webu"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "Jedna stránka na řádek, zadaná částí adresy za adresou časopisu a jazykem, například cert nebo about/contact. Stránky zůstávají čtenářům přístupné; jen se přestanou nabízet vyhledávačům."

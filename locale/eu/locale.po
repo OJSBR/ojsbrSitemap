@@ -18,3 +18,11 @@ msgstr "Aldizkariaren gune-mapa hobetzen du bilatzaileentzat. Saioa hasteko, ize
 #, fuzzy
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "Aldizkarien gune-mapak sortu"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "Gune-mapatik kanpoko orriak"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "Orri bat lerro bakoitzeko, aldizkariaren helbidearen eta hizkuntzaren ondoren datorren helbide-zatiaren bidez, adibidez cert edo about/contact. Orriak irakurleentzat irekita jarraitzen dute; bilatzaileei ez zaizkie gehiago adierazten."

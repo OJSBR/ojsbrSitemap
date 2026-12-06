@@ -18,3 +18,11 @@ msgstr "Jurnalın sayt xəritəsini axtarış sistemləri üçün təkmilləşdi
 #, fuzzy
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "Jurnalların sayt xəritələrini yaratmaq"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "Sayt xəritəsindən kənar səhifələr"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "Hər sətirdə bir səhifə, ünvanının jurnalın ünvanından və dildən sonrakı hissəsi ilə, məsələn cert və ya about/contact. Səhifələr oxucular üçün açıq qalır; sadəcə axtarış sistemlərinə göstərilmir."

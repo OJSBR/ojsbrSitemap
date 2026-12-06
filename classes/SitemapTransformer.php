@@ -29,6 +29,8 @@ class SitemapTransformer
      * @param array<string, string> $alternates hreflang => base URL of the journal in that language.
      * @param ?string $currentBase Base URL of the journal in the language of this sitemap.
      * @param ?string $defaultHreflang hreflang of the primary language, used for x-default.
+     * @param string[] $exclude Pages taken out of the sitemap by the journal, by their path after
+     *        the base URL of the journal (cert, about/contact).
      */
     public function __construct(
         protected array $remove = [],
@@ -38,6 +40,7 @@ class SitemapTransformer
         protected array $alternates = [],
         protected ?string $currentBase = null,
         protected ?string $defaultHreflang = null,
+        protected array $exclude = [],
     ) {
     }
 
@@ -52,10 +55,11 @@ class SitemapTransformer
         }
 
         $remove = array_fill_keys($this->remove, true);
+        $exclude = array_fill_keys(array_filter(array_map(self::path(...), $this->exclude)), true);
         $seen = [];
         foreach ($this->urlElements($root) as $url) {
-            $loc = $this->locOf($url);
-            if ($loc === null || isset($remove[$loc]) || isset($seen[$loc])) {
+            $loc = $this->fixSlashes($url, $this->locOf($url));
+            if ($loc === null || isset($remove[$loc]) || isset($seen[$loc]) || $this->isExcluded($loc, $exclude)) {
                 $root->removeChild($url);
                 continue;
             }
@@ -92,6 +96,52 @@ class SitemapTransformer
                 $this->addAlternates($url, $loc);
             }
         }
+    }
+
+    /**
+     * A path of a page of the journal as it is compared: no slashes around it, no query.
+     */
+    public static function path(string $path): string
+    {
+        $path = (string) preg_replace('/[?#].*$/', '', trim($path));
+        return trim(rawurldecode($path), '/');
+    }
+
+    /**
+     * A page of the journal whose path has a slash (a custom page "acessoaberto/cc") is listed by
+     * OJS with the slash encoded (%2F), an address that does not exist. The slash is restored.
+     */
+    protected function fixSlashes(DOMElement $url, ?string $loc): ?string
+    {
+        if ($loc === null || $this->currentBase === null || !str_contains($loc, '%2F')) {
+            return $loc;
+        }
+        $rest = $this->pathAfterBase($loc, $this->currentBase);
+        if ($rest === null) {
+            return $loc;
+        }
+        $fixed = $this->currentBase . str_replace('%2F', '/', $rest);
+        foreach ($url->childNodes as $node) {
+            if ($node instanceof DOMElement && $node->localName === 'loc') {
+                $node->textContent = $fixed;
+            }
+        }
+        return $fixed;
+    }
+
+    /**
+     * Whether the journal took the page out of its sitemap: its path, or the path of the page in
+     * the base URL of the journal without the language, is in the list.
+     *
+     * @param array<string, true> $exclude
+     */
+    protected function isExcluded(string $loc, array $exclude): bool
+    {
+        if (!$exclude || $this->currentBase === null) {
+            return false;
+        }
+        $rest = $this->pathAfterBase($loc, $this->currentBase);
+        return $rest !== null && $rest !== '' && isset($exclude[self::path($rest)]);
     }
 
     /**

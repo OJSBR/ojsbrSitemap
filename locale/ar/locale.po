@@ -18,3 +18,11 @@ msgstr "يحسّن خريطة موقع المجلة لمحركات البحث. �
 #, fuzzy
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "إنشاء خرائط مواقع المجلات"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "صفحات مستبعدة من خريطة الموقع"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "صفحة واحدة في كل سطر، بالجزء من عنوانها الذي يلي عنوان المجلة واللغة، مثل cert أو about/contact. تبقى الصفحات متاحة للقراء؛ ولكن لا تتم الإشارة إليها لمحركات البحث."

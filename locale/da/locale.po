@@ -18,3 +18,11 @@ msgstr "Forbedrer tidsskriftets sitemap til søgemaskiner. Fjerner siderne for l
 #, fuzzy
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "Generér tidsskrifternes sitemaps"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "Sider uden for sitemap"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "Én side pr. linje, angivet ved den del af adressen, der følger efter tidsskriftets adresse og sproget, for eksempel cert eller about/contact. Siderne er stadig åbne for læsere; de vises bare ikke længere for søgemaskiner."

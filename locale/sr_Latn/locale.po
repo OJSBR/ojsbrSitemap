@@ -18,3 +18,11 @@ msgstr "Poboljšava mapu sajta časopisa za pretraživače. Uklanja stranice za 
 #, fuzzy
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "Generisanje mapa sajta časopisa"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "Stranice van mape sajta"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "Jedna stranica po redu, delom adrese koji sledi posle adrese časopisa i jezika, na primer cert ili about/contact. Stranice ostaju otvorene za čitaoce; samo se više ne navode pretraživačima."

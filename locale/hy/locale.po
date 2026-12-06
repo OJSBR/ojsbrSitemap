@@ -18,3 +18,11 @@ msgstr "Բարելավում է ամսագրի կայքի քարտեզը որո�
 #, fuzzy
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "Ստեղծել ամսագրերի կայքի քարտեզները"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "Կայքի քարտեզից դուրս էջեր"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "Մեկ էջ յուրաքանչյուր տողում՝ հասցեի այն մասով, որը գալիս է ամսագրի հասցեից և լեզվից հետո, օրինակ՝ cert կամ about/contact։ Էջերը մնում են բաց ընթերցողների համար, պարզապես այլևս չեն նշվում որոնողական համակարգերին։"

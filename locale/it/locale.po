@@ -15,3 +15,9 @@ msgstr "Migliora la sitemap della rivista per i motori di ricerca. Toglie le pag
 
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "Generare le sitemap delle riviste"
+
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "Pagine escluse dalla mappa del sito"
+
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "Una pagina per riga, indicata dalla parte del suo indirizzo che segue l'indirizzo della rivista e la lingua, per esempio cert o about/contact. Le pagine restano aperte ai lettori; semplicemente non vengono più segnalate ai motori di ricerca."

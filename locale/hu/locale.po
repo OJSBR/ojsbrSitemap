@@ -18,3 +18,11 @@ msgstr "Javítja a folyóirat oldaltérképét a keresőmotorok számára. Eltá
 #, fuzzy
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "A folyóiratok oldaltérképeinek előállítása"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "Az oldaltérképből kihagyott oldalak"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "Soronként egy oldal, a címének a folyóirat címe és a nyelv utáni részével, például cert vagy about/contact. Az oldalak továbbra is elérhetők az olvasók számára; csak a keresőknek nem jelezzük őket."

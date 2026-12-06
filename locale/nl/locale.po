@@ -15,3 +15,9 @@ msgstr "Verbetert de sitemap van het tijdschrift voor zoekmachines. Verwijdert d
 
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "De sitemaps van de tijdschriften genereren"
+
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "Pagina's buiten de sitemap"
+
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "Eén pagina per regel, aangeduid met het deel van het adres na het adres van het tijdschrift en de taal, bijvoorbeeld cert of about/contact. De pagina's blijven open voor lezers; ze worden alleen niet meer aan zoekmachines doorgegeven."

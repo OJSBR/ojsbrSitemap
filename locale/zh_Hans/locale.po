@@ -18,3 +18,11 @@ msgstr "为搜索引擎改进期刊的站点地图。移除登录、注册、搜
 #, fuzzy
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "生成期刊的站点地图"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "不列入站点地图的页面"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "每行一个页面，填写其地址中位于期刊地址和语言之后的部分，例如 cert 或 about/contact。这些页面仍向读者开放，只是不再提供给搜索引擎。"

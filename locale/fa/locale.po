@@ -18,3 +18,11 @@ msgstr "نقشهٔ سایت مجله را برای موتورهای جستجو �
 #, fuzzy
 msgid "plugins.generic.ojsbrSitemap.task"
 msgstr "ساختن نقشه‌های سایت مجله‌ها"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded"
+msgstr "صفحه‌های خارج از نقشه سایت"
+
+#, fuzzy
+msgid "plugins.generic.ojsbrSitemap.settings.excluded.description"
+msgstr "در هر خط یک صفحه، با بخشی از نشانی آن که پس از نشانی مجله و زبان می‌آید، برای مثال cert یا about/contact. صفحه‌ها برای خوانندگان باز می‌مانند؛ فقط دیگر به موتورهای جستجو معرفی نمی‌شوند."
